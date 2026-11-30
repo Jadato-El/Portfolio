@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --gold-100: #fbf1cc;
+    --gold-300: #f0cf72;
+    --gold-400: #d4af37;
+    --gold-600: #8c6b16;
+    --silver-100: #f1f5f9;
+    --silver-300: #cbd5e1;
+    --silver-500: #64748b;
+    --obsidian-950: #050507;
+    --obsidian-900: #0b0b10;
+    --obsidian-850: #12121a;
+  }
+
+  html {
+    background-color: #050507;
+    color: #f4f4f6;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050507;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #d4af37 0%, #94a3b8 100%);
+    border-radius: 9999px;
+  }
+}
+
+.font-display {
+  font-family: 'Syne', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Luxury Metallic Gradients */
+.text-gold-chrome {
+  background: linear-gradient(
+    135deg,
+    #fff7d6 0%,
+    #e5c158 28%,
+    #ffffff 50%,
+    #b88c28 72%,
+    #e2e8f0 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer-metal 7s linear infinite;
+}
+
+.text-silver-chrome {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #cbd5e1 40%,
+    #64748b 65%,
+    #f8fafc 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.border-luxury-gold {
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 243, 196, 0.14),
+    0 20px 50px -20px rgba(0, 0, 0, 0.85);
+}
+
+.luxury-glass {
+  background: linear-gradient(
+    160deg,
+    rgba(22, 22, 30, 0.78) 0%,
+    rgba(10, 10, 14, 0.88) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.gold-halo {
+  box-shadow:
+    0 0 35px rgba(212, 175, 55, 0.16),
+    inset 0 1px 0 rgba(255, 240, 185, 0.22);
+}
+
+@keyframes shimmer-metal {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+@keyframes pulse-ring {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 4s ease-in-out infinite;
+}
+
+/* Subtle luxury noise overlay */
+.obsidian-grid {
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(203, 213, 225, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}

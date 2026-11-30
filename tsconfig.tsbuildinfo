@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/animatedcounter.tsx","./src/components/herosculpture3d.tsx","./src/components/luxuryscene3d.tsx","./src/components/skillcore3d.tsx","./src/components/softwarepreviewmodal.tsx","./src/components/tiltcard3d.tsx","./src/data/portfoliodata.ts","./src/utils/studioenv.ts"],"version":"5.9.3"}
