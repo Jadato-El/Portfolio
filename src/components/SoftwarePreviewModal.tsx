@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
 import {
   CheckCircle2,
-  Copy,
   ExternalLink,
   Film,
   Layers,
   Mic,
   Play,
   Sparkles,
-  Terminal,
   Trophy,
   Volume2,
   X,
@@ -269,20 +267,7 @@ export function SoftwareMiniStage({
 }
 
 export function SoftwarePreviewModal({ project, onClose }: SoftwarePreviewModalProps) {
-  const [copied, setCopied] = useState(false);
-
   if (!project) return null;
-
-  const copyCommand = async () => {
-    if (!project.launchCommand) return;
-    try {
-      await navigator.clipboard.writeText(project.launchCommand);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // Clipboard fallback ignored
-    }
-  };
 
   return (
     <div
@@ -349,44 +334,26 @@ export function SoftwarePreviewModal({ project, onClose }: SoftwarePreviewModalP
           </div>
         </div>
 
-        {project.launchCommand && (
-          <div className="mt-5 rounded-xl border border-[#d4af37]/30 bg-black/60 p-3">
-            <div className="flex items-center justify-between text-[11px] font-mono-tech text-[#f0cf72]">
-              <span className="flex items-center gap-1.5">
-                <Terminal className="h-3.5 w-3.5" /> LOCAL ELECTRON LAUNCH
+        {(project.isBuggyPreviewOnly || project.liveUrl) && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            {project.isBuggyPreviewOnly && (
+              <span className="text-xs text-amber-300/90">
+                Preview showcase only — early experimental build with known WIP bugs.
               </span>
-              <button
-                onClick={copyCommand}
-                className="flex items-center gap-1 rounded px-2 py-0.5 hover:bg-white/10 text-slate-200 transition"
+            )}
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="ml-auto inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f5d77f] to-[#cbd5e1] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-black shadow-lg hover:brightness-110 transition"
               >
-                <Copy className="h-3 w-3" />
-                {copied ? 'Copied' : 'Copy'}
-              </button>
-            </div>
-            <code className="mt-1.5 block overflow-x-auto text-xs font-mono-tech text-slate-300">
-              {project.launchCommand}
-            </code>
+                {project.isBuggyPreviewOnly ? 'Open Preview Build' : 'Launch Live App'}
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            )}
           </div>
         )}
-
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-          {project.isBuggyPreviewOnly && (
-            <span className="text-xs text-amber-300/90">
-              Preview showcase only — early experimental build with known WIP bugs.
-            </span>
-          )}
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="ml-auto inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#d4af37] via-[#f5d77f] to-[#cbd5e1] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-black shadow-lg hover:brightness-110 transition"
-            >
-              {project.isBuggyPreviewOnly ? 'Open Preview Build' : 'Launch Live App'}
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
-          )}
-        </div>
       </div>
     </div>
   );

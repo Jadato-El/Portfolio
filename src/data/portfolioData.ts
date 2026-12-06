@@ -24,7 +24,6 @@ export interface SoftwareProject {
   previewMode: PreviewMode;
   liveUrl?: string;
   isBuggyPreviewOnly?: boolean;
-  launchCommand?: string;
   accent: 'gold' | 'silver';
 }
 
@@ -108,7 +107,6 @@ export const SOFTWARE_PROJECTS: SoftwareProject[] = [
     ],
     skills: ['Electron', 'React', 'Vite', 'FFmpeg', 'Tailwind CSS', 'AI Pacing'],
     previewMode: 'timeline',
-    launchCommand: 'cd C:\\Users\\jaska\\.gemini\\antigravity\\scratch\\montage-ai-studio && npm start',
     accent: 'gold',
   },
   {
